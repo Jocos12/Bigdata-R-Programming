@@ -1,0 +1,508 @@
+---
+title: "Introduction to R Programming - Class 1"
+author: "Joseph_Courbon"
+date: "2025-10-16"
+output: html_document
+---
+
+# Basic Data Types in R
+
+## Numeric Vectors
+```{r}
+# Create a numeric vector with decimal values
+x <- c(0.5, 0.6)
+print(x)
+
+# Vector of ages
+age <- c(20, 35, 32, 29)
+summary(age)
+
+# Another age vector
+age <- c(35, 24, 18, 24)
+mean(age)
+```
+
+## Logical Vectors
+```{r}
+# Create logical (boolean) vectors
+x <- c(TRUE, FALSE)
+print(x)
+
+# Shorthand notation
+x <- c(T, F)
+print(x)
+```
+
+## Character Vectors
+```{r}
+# Create character vector
+x <- c("a", "b", "c")
+print(x)
+
+# Vector representing gender classes
+gender_class <- c("M", "F", "F", "M")
+print(gender_class)
+```
+
+## Sequence Generation
+```{r}
+# Generate sequence from 9 to 29
+x <- 9:29
+print(x)
+```
+
+## Complex Numbers
+```{r}
+# Create vector of complex numbers
+x <- c(1+0i, 2+4i)
+print(x)
+```
+
+# Working with Matrices
+
+## Matrix Creation
+```{r}
+# Create a 2x3 matrix
+mat_x <- matrix(1:6, nrow = 2, ncol = 3)
+print(mat_x)
+```
+
+```{r}
+# Create a 3x2 matrix
+mat_y <- matrix(1:6, nrow = 3, ncol = 2)
+print(mat_y)
+```
+
+## Matrix Multiplication
+```{r}
+# Perform matrix multiplication (2x3 multiplied by 3x2 gives 2x2)
+result_matrix <- mat_x %*% mat_y
+print(result_matrix)
+```
+
+# Lists and Factors
+
+## Lists
+```{r}
+# Create a list with mixed data types
+my_list <- list(1, "a", TRUE, 1 + 4i)
+print(my_list)
+```
+
+## Factors
+```{r}
+# Create a factor variable
+response_factor <- factor(c("yes", "yes", "no", "yes", "no"))
+print(response_factor)
+print(levels(response_factor))
+```
+
+# Handling Missing Values
+
+## Identifying NA Values
+```{r}
+# Vector with missing values
+x <- c(1, 2, NA, 10, 3)
+print(x)
+```
+
+```{r}
+# Check which values are NA
+is.na(x)
+```
+
+## Filtering Non-NA Values
+```{r}
+# Create vector with character "NA" (not actual NA)
+x <- c(1, 2, 4, "NA", 5)
+bad <- is.na(x)
+print(bad)
+```
+
+```{r}
+# Extract non-NA values
+print(x[!bad])
+```
+
+## Complete Cases
+```{r}
+# Two vectors with missing values
+x <- c(1, 2, NA, 4, NA, 5)
+y <- c("a", "b", NA, "d", NA, "f")
+
+# Find complete cases (rows without NA)
+good <- complete.cases(x, y)
+print(good)
+```
+
+```{r}
+# Sum of logical values (TRUE = 1, FALSE = 0)
+sum(c(TRUE, TRUE, FALSE, FALSE, FALSE))
+```
+
+# Data Frames
+
+## Creating a Data Frame
+```{r}
+# Create vectors for student data
+studentID <- c(1, 2, 3, 4, 5)
+math_score <- c(12, 17, 10, 9, NA)
+gender <- c("M", "F", "M", "M", "F")
+it_score <- c(13, 18, 11, 10, 19)
+
+# Combine into a data frame
+scoredata <- data.frame(studentID, gender, math_score, it_score)
+print(scoredata)
+```
+
+## Empty Data Frame Template
+```{r}
+# Create empty data frame structure
+data_class2 <- data.frame(height = numeric(0), 
+                          weight = numeric(0), 
+                          bmi = numeric(0))
+print(str(data_class2))
+# Note: edit() function opens interactive editor - commented out for reproducibility
+# data_class2 <- edit(data_class2)
+```
+
+# Working with Built-in Datasets
+
+## Women Dataset
+```{r}
+# Load and explore the women dataset
+data("women")
+```
+
+```{r}
+# View first 6 rows
+head(women)
+```
+
+```{r}
+# View last 6 rows
+tail(women)
+```
+
+```{r}
+# Summary statistics
+summary(women)
+```
+
+```{r}
+# Get length of weight column
+length(women$weight)
+```
+
+## Air Quality Dataset
+```{r}
+# Load airquality dataset
+data("airquality")
+
+# Get variable names
+print(variable.names(airquality))
+```
+
+```{r}
+# Display structure of airquality
+str(airquality)
+```
+
+```{r}
+# Display structure of women dataset
+str(women)
+```
+
+# Statistical Functions with apply()
+
+```{r}
+# Calculate mean for each column
+apply(women, 2, mean)
+```
+
+```{r}
+# Calculate standard deviation for each column
+apply(women, 2, sd)
+```
+
+```{r}
+# Alternative: calculate mean of height directly
+mean(women$height)
+```
+
+# Iris Dataset Analysis
+
+```{r}
+# Load iris dataset
+data("iris")
+head(iris)
+```
+
+## Overall Statistics
+```{r}
+# Mean of Petal Length for all species
+mean(iris$Petal.Length)
+```
+
+## Species-Specific Analysis
+```{r}
+# Mean Petal Length for setosa species
+mean(iris$Petal.Length[iris$Species == "setosa"])
+```
+
+```{r}
+# Mean Petal Length for versicolor species
+mean(iris$Petal.Length[iris$Species == "versicolor"])
+```
+
+```{r}
+# Mean Petal Length for virginica species
+mean(iris$Petal.Length[iris$Species == "virginica"])
+```
+
+## Using by() Function
+```{r}
+# Calculate mean by species
+by(iris$Petal.Length, iris$Species, mean)
+```
+
+```{r}
+# Calculate standard deviation by species
+by(iris$Petal.Length, iris$Species, sd)
+```
+
+```{r}
+# Get summary statistics by species
+by(iris$Petal.Length, iris$Species, summary)
+```
+
+## Visualization
+```{r}
+# Create boxplot comparing Sepal Length across species
+boxplot(iris$Sepal.Length ~ iris$Species, 
+        data = iris, 
+        main = "Sepal Length Comparison by Species",
+        xlab = "Species",
+        ylab = "Sepal Length (cm)",
+        col = c("lightblue", "lightgreen", "lightcoral"))
+```
+
+# Cross-Tabulation Analysis
+
+## UCB Admissions Dataset
+```{r}
+# Convert UCBAdmissions to data frame
+ucba <- data.frame(UCBAdmissions)
+head(ucba)
+```
+
+```{r}
+# Create cross-tabulation of Gender and Admission status
+cross <- xtabs(Freq ~ Gender + Admit, data = ucba)
+print(cross)
+```
+
+```{r}
+# Calculate proportions by column
+prop.table(cross, 2)
+```
+
+```{r}
+# Cross-tabulation for Department A only
+cross2 <- xtabs(Freq ~ Gender + Admit, data = ucba[ucba$Dept == "A", ])
+prop.table(cross2, 1)
+```
+
+# Data Visualization
+
+## Bar Plots
+```{r}
+# Create sample data for products
+dat <- read.table(text = "ProdA ProdB ProdC ProdD
+1 110 50 60 70
+2 120 50 80 65", header = TRUE)
+
+# Stacked barplot
+barplot(as.matrix(dat), beside = FALSE, col = c("red", "green"),
+        main = "Product Comparison - Stacked",
+        xlab = "Products",
+        ylab = "Values",
+        legend.text = c("Group 1", "Group 2"))
+```
+
+```{r}
+# Create another dataset
+dat2 <- read.table(text = "A B C D E F G
+1 10 80 30 90 70 60 90
+2 20 50 70 50 40 10 40
+3 60 80 80 60 60 30 160
+4 20 40 70 80 20 10 70", header = TRUE)
+
+# Create barplot
+barplot(as.matrix(dat2),
+        main = "Multi-Category Barplot",
+        col = rainbow(4),
+        beside = FALSE)
+```
+
+## Scatter Plot
+```{r}
+# Simple scatter plot of women dataset
+plot(women[, 1], women[, 2],
+     main = "Height vs Weight",
+     xlab = "Height (inches)",
+     ylab = "Weight (lbs)",
+     pch = 16,
+     col = "blue")
+```
+
+# Linear Regression Analysis
+
+```{r}
+# Assign women dataset to working variable
+data_class <- women
+
+# Fit linear model: weight predicted by height
+data_lm <- lm(weight ~ height, data = data_class)
+summary(data_lm)
+```
+
+# Histogram
+```{r}
+# Create histogram of height distribution
+data_class <- women
+
+hist(data_class$height,
+     main = "Distribution of Height (Women Dataset)",
+     xlab = "Height (inches)",
+     ylab = "Frequency",
+     col = "skyblue",
+     border = "white",
+     breaks = 8)
+```
+
+# Advanced Scatter Plot with Regression Line
+```{r}
+data_class <- women
+
+# Create scatter plot
+plot(weight ~ height, data = data_class,
+     main = "Relationship between Weight and Height",
+     xlab = "Height (inches)",
+     ylab = "Weight (lbs)",
+     pch = 19, col = "darkgreen")
+
+# Add regression line
+abline(lm(weight ~ height, data = data_class), col = "red", lwd = 2)
+
+# Add smoothed line (lowess)
+lines(lowess(data_class$height, data_class$weight), col = "blue", lwd = 2)
+
+# Add legend
+legend("topleft", 
+       legend = c("Data Points", "Linear Regression", "Lowess Smoothing"),
+       col = c("darkgreen", "red", "blue"),
+       pch = c(19, NA, NA),
+       lty = c(NA, 1, 1),
+       lwd = c(NA, 2, 2))
+```
+
+# Correlation Analysis
+```{r}
+data_class <- women
+
+# Calculate correlation coefficient
+correlation <- cor(data_class$height, data_class$weight)
+print(paste("Correlation coefficient:", round(correlation, 4)))
+
+# Fit linear model
+model1 <- lm(weight ~ height, data = data_class)
+summary(model1)
+```
+
+# BMI Calculation
+
+## Method 1: Using attach()
+```{r}
+data_class <- women
+attach(data_class)
+
+# Convert pounds to kilograms
+weight_kg <- weight * 0.453592
+
+# Convert inches to meters  
+height_m <- height * 0.0254  # Corrected conversion: inches to meters
+
+# Calculate BMI
+BMI_method1 <- weight_kg / (height_m^2)
+print(BMI_method1)
+
+detach(data_class)
+```
+
+## Method 2: Direct Reference with Rounding
+```{r}
+data_class <- women
+
+# Convert weight to kilograms
+weight_kg <- data_class$weight * 0.453592
+
+# Convert height to meters (corrected conversion)
+height_m <- data_class$height * 0.0254
+
+# Calculate and round BMI to 2 decimal places
+BMI <- round(weight_kg / (height_m^2), 2)
+print(BMI)
+
+# Add BMI column to data frame
+data_class$BMI <- BMI
+head(data_class)
+```
+
+## Combining BMI with Original Data
+```{r}
+# Display first 5 rows with BMI
+head(cbind(data_class, BMI), n = 5)
+```
+
+```{r}
+# Create new data frame with BMI
+new_data_class <- cbind(data_class, BMI)
+
+# Display last 10 rows
+tail(new_data_class, n = 10)
+```
+
+## BMI Summary Statistics
+```{r}
+# Summary statistics for BMI
+summary(BMI)
+```
+
+## Stem-and-Leaf Plot
+```{r}
+# Create stem-and-leaf plot for BMI distribution
+stem(BMI, scale = 2)
+```
+
+## BMI Visualization
+```{r}
+# Create histogram of BMI
+hist(BMI,
+     main = "Distribution of BMI (Women Dataset)",
+     xlab = "BMI (kg/m²)",
+     ylab = "Frequency",
+     col = "lightcoral",
+     border = "white",
+     breaks = 10)
+
+# Add a vertical line at mean BMI
+abline(v = mean(BMI), col = "blue", lwd = 2, lty = 2)
+
+# Add legend
+legend("topright", 
+       legend = paste("Mean BMI:", round(mean(BMI), 2)),
+       col = "blue",
+       lty = 2,
+       lwd = 2)
+```

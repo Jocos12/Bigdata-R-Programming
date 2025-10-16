@@ -1,0 +1,631 @@
+---
+title: "Data Visualization and Manipulation - Class 2"
+author: "Joseph_Courbon"
+date: "2025-10-16"
+output: html_document
+---
+
+# COVID-19 Data Visualization
+
+## Confirmed Cases by Gender
+```{r}
+# Create data frame with confirmed COVID-19 cases by gender
+data1 <- read.table(text="
+Sept_2022 Oct_2022 Nov_2022 Dec_2022 Jan_2023 Feb_2023 Mar_2023 Apr_2023 May_2023 June_2023
+1 4 6 30 140 67 47 23 39 134 80
+2 10 2 29 164 72 81 28 63 211 132
+", header=TRUE)
+
+# Create barplot comparing male and female cases
+barplot(as.matrix(data1), 
+        main="Confirmed COVID-19 Cases by Gender", 
+        beside=TRUE,
+        col=c("gold3","red"),
+        xlab="Months",
+        ylab="Number of Cases")
+
+legend("topright", 
+       c("Male","Female"), 
+       cex=0.8, 
+       bty="n", 
+       fill=c("gold3","red"))
+```
+
+## COVID-19 Tests by Gender
+```{r}
+# Create data frame with COVID-19 test counts by gender
+data3 <- read.table(text="
+Sept_2022 Oct_2022 Nov_2022 Dec_2022 Jan_2023 Feb_2023 Mar_2023 Apr_2023 May_2023 June_2023
+1 867 582 1802 12003 3059 9205 5346 7269 5933 324
+2 842 436 1805 11785 3508 10908 4902 7883 5901 464
+", header=TRUE)
+
+# Create barplot comparing tests by gender
+barplot(as.matrix(data3), 
+        main="COVID-19 Tests by Gender", 
+        beside=TRUE,
+        col=c("blue","purple"),
+        xlab="Months",
+        ylab="Number of Tests")
+
+legend("topleft", 
+       c("Male","Female"), 
+       cex=1.0, 
+       bty="n", 
+       fill=c("blue","purple"))
+```
+
+## Confirmed Cases by Age Categories
+```{r}
+# Create data frame with cases by age categories
+data2 <- read.table(text="
+Sept_2022 Oct_2022 Nov_2022 Dec_2022 Jan_2023 Feb_2023 Mar_2023 Apr_2023 May_2023 June_2023
+1 0 0 1 9 8 7 1 4 11 22
+2 11 3 41 242 104 78 44 86 244 147
+3 3 5 17 53 27 43 6 12 90 43
+", header=TRUE)
+
+# Create barplot showing cases across age groups
+barplot(as.matrix(data2), 
+        main="Confirmed COVID-19 Cases by Age Categories", 
+        beside=TRUE,
+        col=c("green","blue","purple"),
+        xlab="Months",
+        ylab="Number of Cases")
+
+legend("topleft", 
+       c("Less than 15 years","15-49 years","Above 50 years"), 
+       cex=0.9, 
+       bty="n", 
+       fill=c("green","blue","purple"))
+```
+
+## Line Plot: Confirmed Cases vs Treatment
+```{r}
+# Define months for x-axis
+months <- c("Sept_2022","Oct_2022","Nov_2022","Dec_2022", 
+            "Jan_2023","Feb_2023","Mar_2023","Apr_2023",
+            "May_2023","June_2023")
+
+# Confirmed COVID-19 cases data
+Confirmed_covid <- c(14, 8, 59, 304, 139, 128, 51, 102, 345, 212)
+
+# Create line plot for confirmed cases
+plot(Confirmed_covid, 
+     type = "l",
+     pch = 21, 
+     col = "red",
+     ylim = c(0, 350),
+     xaxt = "n", 
+     ylab = "Number of Patients",
+     xlab = "Months",
+     main = "Confirmed Cases vs Treatment",
+     lwd = 2)
+
+# Treatment received data
+treatment <- c(12, 0, 26, 217, 104, 57, 12, 47, 23, 20)
+
+# Add treatment line to plot
+lines(treatment, col = "blue", lty = 2, lwd = 2)
+
+# Add legend
+legend("topleft", 
+       legend = c("Confirmed Cases", "Received Treatment"),
+       cex = 0.8,
+       fill = c("red","blue"))
+
+# Add custom x-axis labels
+axis(1, at = 1:10, labels = months, las = 2, cex.axis = 0.7)
+```
+
+## Line Plot: COVID-19 Test Trend
+```{r}
+# Define months
+months <- c("Sept_2022","Oct_2022","Nov_2022","Dec_2022", 
+            "Jan_2023","Feb_2023","Mar_2023","Apr_2023",
+            "May_2023", "June_2023")
+
+# Total number of tests conducted
+number_of_test <- c(1709, 1018, 3607, 23788, 6567, 20113, 
+                    10248, 15152, 11834, 7891)
+
+# Create line plot with points
+plot(number_of_test, 
+     type = "o", 
+     col = "blue",
+     ylim = c(0, 24000),
+     xaxt = "n", 
+     ylab = "Number of Tests",
+     xlab = "Months",
+     main = "COVID-19 Testing Trend Over Time",
+     pch = 16,
+     lwd = 2)
+
+# Add custom x-axis labels
+axis(1, at = 1:10, labels = months, las = 2, cex.axis = 0.7)
+```
+
+# Working with mtcars Dataset
+
+## Load and Explore mtcars
+```{r}
+# Load the built-in mtcars dataset
+data(mtcars)
+
+# Display structure
+str(mtcars)
+```
+
+## Frequency Table of Cylinders
+```{r}
+# Create frequency table of cylinder counts
+cylinder_table <- table(mtcars$cyl)
+print(cylinder_table)
+```
+
+## Vertical Barplot of Cylinders
+```{r}
+# Create vertical barplot
+barplot(table(mtcars$cyl),
+        main = "Distribution of Car Cylinder Counts",
+        xlab = "Number of Cylinders",
+        ylab = "Frequency",
+        col = "steelblue",
+        border = "white")
+```
+
+## Horizontal Barplot of Cylinders
+```{r}
+# Create horizontal barplot
+barplot(table(mtcars$cyl),
+        main = "Distribution of Car Cylinder Counts",
+        xlab = "Frequency",
+        ylab = "Number of Cylinders",
+        col = "coral",
+        border = "white",
+        horiz = TRUE)
+```
+
+# Scatter Plots with Base R
+
+## Basic Scatter Plot
+```{r}
+# Create basic scatter plot of MPG vs Weight
+plot(mtcars$mpg ~ mtcars$wt,
+     main = "Automobile Data: Fuel Efficiency vs Weight",
+     xlab = "Weight (1000 lbs)",
+     ylab = "Miles per Gallon")
+```
+
+## Scatter Plot with Different Point Shapes
+```{r}
+# Scatter plot with triangle points (pch=17)
+plot(mtcars$mpg ~ mtcars$wt,
+     pch = 17,
+     col = "darkblue",
+     main = "Automobile Data: Fuel Efficiency vs Weight",
+     xlab = "Weight (1000 lbs)",
+     ylab = "Miles per Gallon")
+
+# Scatter plot with filled circle points (pch=21)
+plot(mtcars$mpg ~ mtcars$wt,
+     pch = 21,
+     bg = "orange",
+     main = "Automobile Data: Fuel Efficiency vs Weight",
+     xlab = "Weight (1000 lbs)",
+     ylab = "Miles per Gallon")
+```
+
+## Line Plot
+```{r}
+# Create line plot instead of scatter plot
+plot(mtcars$mpg ~ mtcars$wt,
+     type = "l",     # line plot
+     lty = 2,        # dashed line
+     lwd = 2,        # line width
+     col = "red",
+     main = "Automobile Data: Fuel Efficiency vs Weight",
+     xlab = "Weight (1000 lbs)",
+     ylab = "Miles per Gallon")
+```
+
+# Advanced Visualization with ggplot2
+
+## Basic ggplot2 Scatter Plot
+```{r}
+# Load ggplot2 library
+library(ggplot2)
+
+# Create basic scatter plot
+ggplot(data = mtcars, aes(x = wt, y = mpg)) +
+  geom_point() +
+  labs(title = "Automobile Data: Fuel Efficiency vs Weight",
+       x = "Weight (1000 lbs)",
+       y = "Miles per Gallon")
+```
+
+## ggplot2 with Regression Line
+```{r}
+# Scatter plot with linear regression line
+ggplot(data = mtcars, aes(x = wt, y = mpg)) +
+  geom_point(pch = 17, color = "blue", size = 2) +
+  geom_smooth(method = "lm", color = "green", se = TRUE) +
+  labs(title = "Automobile Data with Linear Regression",
+       x = "Weight (1000 lbs)",
+       y = "Miles per Gallon")
+```
+
+## ggplot2 with Custom Theme
+```{r}
+# Create base plot with custom styling
+f0 <- ggplot(data = mtcars, aes(x = wt, y = mpg)) +
+  geom_point(shape = 24, fill = "red", size = 3) +
+  geom_smooth(method = "lm", color = "blue", se = TRUE) +
+  labs(title = "Automobile Data with Custom Styling",
+       x = "Weight (1000 lbs)",
+       y = "Miles per Gallon")
+
+# Display plot
+print(f0)
+```
+
+## Apply Black and White Theme
+```{r}
+# Apply black and white theme
+f1 <- f0 + theme_bw()
+print(f1)
+```
+
+## Customize Grid Lines
+```{r}
+# Customize grid appearance
+f2 <- f1 +
+  theme(panel.grid = element_line(linetype = "dotted", color = "black"))
+print(f2)
+```
+
+## Faceted Plot by Engine Type and Transmission
+```{r}
+# Reload mtcars and convert variables to factors
+data(mtcars)
+
+# Convert transmission type to factor
+mtcars$am <- factor(mtcars$am, 
+                    levels = c(0, 1),
+                    labels = c("Automatic", "Manual"))
+
+# Convert engine shape to factor
+mtcars$vs <- factor(mtcars$vs, 
+                    levels = c(0, 1),
+                    labels = c("V-Engine", "Straight Engine"))
+
+# Convert cylinders to factor
+mtcars$cyl <- factor(mtcars$cyl)
+
+# Create faceted plot
+ggplot(data = mtcars, aes(x = hp, y = mpg, shape = cyl, color = cyl)) +
+  geom_point(size = 3) +
+  facet_grid(vs ~ am) +
+  labs(title = "Automobile Data by Engine Type and Transmission",
+       x = "Horsepower",
+       y = "Miles per Gallon") +
+  theme_bw()
+```
+
+## Boxplot with Singer Dataset
+```{r}
+# Load singer dataset from lattice package
+data(singer, package = "lattice")
+
+# Create boxplot of height by voice part
+ggplot(singer, aes(x = voice.part, y = height)) +
+  geom_boxplot(fill = "lightblue", color = "darkblue") +
+  labs(title = "Height Distribution by Voice Part",
+       x = "Voice Part",
+       y = "Height (inches)") +
+  theme_minimal() +
+  theme(axis.text.x = element_text(angle = 45, hjust = 1))
+```
+
+# Data Frame Manipulation
+
+## Creating and Combining Data Frames
+```{r}
+# Create a simple data frame
+data2 <- data.frame(x = 1:3, y = c("a", "b", "c"))
+str(data2)
+```
+
+## Column Binding (cbind)
+```{r}
+# Add a new column using cbind
+combined_cols <- cbind(data2, data.frame(z = 3:1))
+print(combined_cols)
+```
+
+## Row Binding (rbind)
+```{r}
+# Add a new row using rbind
+combined_rows <- rbind(data2, data.frame(x = 10, y = "z"))
+print(combined_rows)
+```
+
+# Exploring the Women Dataset
+
+```{r}
+# Display the entire women dataset
+print(women)
+```
+
+```{r}
+# Display first 6 rows
+head(women)
+```
+
+```{r}
+# Get summary statistics
+summary(women)
+```
+
+# Advanced Data Frame Operations
+
+## Creating Leadership Dataset
+```{r}
+# Create vectors for leadership data
+manager <- c(1, 2, 3, 4, 5)
+country <- c("US", "US", "UK", "UK", "UK")
+gender <- c("M", "F", "F", "M", "F")
+age <- c(32, 45, 25, 39, 99)
+q1 <- c(5, 3, 3, 3, 2)
+q2 <- c(4, 5, 5, 3, 2)
+q3 <- c(5, 2, 5, 4, 1)
+q4 <- c(5, 5, 5, NA, 2)
+q5 <- c(5, 5, 2, NA, 1)
+
+# Combine into data frame
+leadership <- data.frame(manager, country, gender, age, 
+                         q1, q2, q3, q4, q5,
+                         stringsAsFactors = FALSE)
+
+# Display structure
+str(leadership)
+```
+
+## Variable Names
+```{r}
+# Get column names
+names(leadership)
+```
+
+## Data Cleaning and Categorization
+```{r}
+# Replace invalid age (99) with NA
+leadership$age[leadership$age == 99] <- NA
+
+# Create age categories
+leadership$agecat <- NA
+leadership$agecat[leadership$age > 75] <- "Elder"
+leadership$agecat[leadership$age >= 35 & leadership$age <= 75] <- "Middle Aged"
+leadership$agecat[leadership$age < 35] <- "Young"
+
+# Display updated data
+print(leadership)
+```
+
+## Identifying Missing Values
+```{r}
+# Check for NA values in questions columns
+is.na(leadership[, 5:9])
+```
+
+## Remove Rows with Missing Values
+```{r}
+# Remove all rows containing NA
+newdata <- na.omit(leadership)
+print(newdata)
+```
+
+## Sorting Data
+```{r}
+# Get order indices based on age
+order(leadership$age)
+```
+
+```{r}
+# Sort data frame by age
+newdata2 <- leadership[order(leadership$age), ]
+print(newdata2)
+```
+
+# Subsetting Data Frames
+
+## Selecting Columns
+```{r}
+# Select columns 5 through 9
+newdata3 <- leadership[, c(5:9)]
+print(head(newdata3))
+
+# Alternative: select by column names
+myvars <- c("q1", "q2", "q3", "q4", "q5")
+newdata3_alt <- leadership[myvars]
+print(head(newdata3_alt))
+
+# Exclude specific columns
+newdata4 <- leadership[, c(-1, -2)]
+print(head(newdata4))
+
+# Exclude range of columns
+newdata4_alt <- leadership[, -(1:5)]
+print(head(newdata4_alt))
+
+# Access specific column using double brackets
+age_column <- leadership[[4]]
+print(age_column)
+
+# Access column using $ notation
+age_column_alt <- leadership$age
+print(age_column_alt)
+```
+
+## Selecting Rows
+```{r}
+# Exclude specific rows
+newdata6 <- leadership[c(-1, -3), ]
+print(newdata6)
+
+# Select specific rows
+newdata6_alt <- leadership[c(2, 4, 5), ]
+print(newdata6_alt)
+```
+
+## Conditional Subsetting with subset()
+```{r}
+# Select rows where age >= 35 or age < 24
+newdata7 <- subset(leadership, 
+                   age >= 35 | age < 24, 
+                   select = c(q1, q2, q3, q4, q5))
+print(newdata7)
+```
+
+## Conditional Subsetting with Bracket Notation
+```{r}
+# Select rows where gender is Male and age > 30
+newdata8 <- leadership[leadership$gender == "M" & 
+                       leadership$age > 30 & 
+                       !is.na(leadership$age), ]
+print(newdata8)
+```
+
+# Working with dplyr Package
+
+## Install and Load Required Packages
+```{r}
+# Set CRAN mirror
+options(repos = c(CRAN = "https://cloud.r-project.org/"))
+
+# Install nycflights13 package if not already installed
+if (!require("nycflights13")) {
+  install.packages("nycflights13")
+}
+
+# Load required libraries
+library(nycflights13)
+library(dplyr)
+```
+
+## Explore Flights Dataset
+```{r}
+# Display structure of flights dataset
+str(flights)
+```
+
+## Filter Data by Month
+```{r}
+# Filter flights from January
+jan <- filter(flights, month == 1)
+print(paste("January flights:", nrow(jan)))
+head(jan)
+```
+
+## Filter by Multiple Conditions
+```{r}
+# Filter flights on New Year's Day
+newyear <- filter(flights, month == 1, day == 1)
+print(paste("New Year's Day flights:", nrow(newyear)))
+head(newyear)
+```
+
+```{r}
+# Filter flights on Christmas Day
+dec25 <- filter(flights, month == 12, day == 25)
+print(paste("Christmas Day flights:", nrow(dec25)))
+head(dec25)
+```
+
+## Filter with OR Condition
+```{r}
+# Filter flights from January or December
+jan_dec <- filter(flights, month == 1 | month == 12)
+print(paste("January and December flights:", nrow(jan_dec)))
+head(jan_dec)
+```
+
+## Filter Using %in% Operator
+```{r}
+# Filter flights from November or December
+nov_dec <- filter(flights, month %in% c(11, 12))
+print(paste("November and December flights:", nrow(nov_dec)))
+head(nov_dec)
+```
+
+## Arrange (Sort) Data
+```{r}
+# Sort by year, month, and day
+data_10 <- arrange(flights, year, month, day)
+head(data_10)
+
+# Sort by arrival delay in descending order
+delayed_flights <- arrange(flights, desc(arr_delay))
+head(delayed_flights)
+```
+
+## Select Specific Columns
+```{r}
+# Select time-related variables
+time_var <- select(flights, year, month, day)
+head(time_var)
+
+# Select range of columns
+time_var2 <- select(flights, year:day)
+head(time_var2)
+```
+
+## Exclude Columns
+```{r}
+# Exclude year to day columns
+flights_subset <- select(flights, -(year:day))
+head(flights_subset)
+```
+
+## Select with Helper Functions
+```{r}
+# Select columns ending with "delay"
+flights2 <- select(flights, year:day, ends_with("delay"), distance, air_time)
+head(flights2)
+```
+
+## Mutate: Create New Variables
+```{r}
+# Create new calculated columns
+flights_mutated <- mutate(flights2,
+                          gain = arr_delay - dep_delay,
+                          speed = distance / air_time * 60)
+head(flights_mutated)
+```
+
+## Summary Statistics with dplyr
+```{r}
+# Calculate average delay
+summarise(flights, avg_delay = mean(dep_delay, na.rm = TRUE))
+
+# Group by month and calculate average delay
+monthly_delay <- flights %>%
+  group_by(month) %>%
+  summarise(avg_delay = mean(dep_delay, na.rm = TRUE),
+            num_flights = n())
+print(monthly_delay)
+```
+
+## Pipe Operator Example
+```{r}
+# Chain multiple operations using pipe operator
+result <- flights %>%
+  filter(month %in% c(6, 7, 8)) %>%
+  group_by(carrier) %>%
+  summarise(avg_delay = mean(arr_delay, na.rm = TRUE),
+            num_flights = n()) %>%
+  arrange(desc(avg_delay))
+
+print(result)
+```
+

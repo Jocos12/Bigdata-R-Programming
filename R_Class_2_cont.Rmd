@@ -1,0 +1,509 @@
+---
+title: "Advanced R Programming - Class 2 Continuation"
+author: "Joseph_Courbon"
+date: "2025-10-16"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+# Functions in R
+
+## Understanding Function Components
+
+### Function Formals (Arguments)
+```{r}
+# Create a simple function
+f <- function(x) x^2
+
+# Display function arguments
+formals(f)
+```
+
+### Function Body
+```{r}
+# Display function body (the code inside)
+body(f)
+```
+
+### Function Environment
+```{r}
+# Display function environment
+environment(f)
+```
+
+# Conditional Statements
+
+## Using ifelse() Function
+```{r}
+# Vector of p-values from statistical tests
+pvalues <- c(0.867, 0.0054, 0.0018, 0.1572, 0.0183, 0.5386)
+
+# Determine significance based on p-value threshold
+results <- ifelse(pvalues < 0.05, "Significant", "Not significant")
+print(results)
+```
+
+## If-Else Statements
+
+### Basic If-Else Structure
+```{r}
+# Generate random number between 0 and 10
+x <- runif(1, 0, 10)
+print(paste("Random value of x:", round(x, 2)))
+
+# Conditional assignment
+if (x > 3) {
+  y <- 10
+} else {
+  y <- 0
+}
+
+print(paste("Value of y:", y))
+```
+
+### If-Else as Expression
+```{r}
+# If-else can return a value directly
+y <- if (x > 3) {
+  10
+} else {
+  0
+}
+
+print(paste("Value of y:", y))
+```
+
+# Loops in R
+
+## For Loop
+
+### Basic For Loop
+```{r}
+# Print numbers from 1 to 10
+for (i in 1:10) {
+  print(i)
+}
+```
+
+### For Loop with Vectors
+```{r}
+# Create character vector
+x <- c("a", "b", "c", "d")
+```
+
+```{r}
+# Access specific element
+print(x[3])
+```
+
+```{r}
+# Loop through vector (note: will print NA for index 5)
+for (i in 1:5) {
+  print(x[i])
+}
+```
+
+### Nested Sequence Printing
+```{r}
+# Print sequences from 1 to i
+for (i in 1:5) print(1:i)
+```
+
+```{r}
+# Print sequences in reverse order
+for (i in 5:1) print(1:i)
+```
+
+## While Loop
+
+### Basic While Loop
+```{r}
+# Initialize counter
+count <- 1
+
+# Loop until condition is false
+while (count < 10) {
+  print(count)
+  count <- count + 1
+}
+```
+
+### Random Walk Simulation
+```{r}
+# Initialize position
+z <- 5
+
+# Set random seed for reproducibility
+set.seed(1)
+
+# Random walk between 3 and 10
+while (z >= 3 && z <= 10) {
+  coin <- rbinom(1, 1, 0.5)
+  
+  if (coin == 1) {
+    z <- z + 1
+  } else {
+    z <- z - 1
+  }
+}
+
+print(paste("Final position:", z))
+```
+
+## Break Statement
+```{r}
+# Loop with break condition
+for (i in 1:100) {
+  print(1:i)
+  
+  if (i > 20) {
+    break
+  }
+}
+```
+
+# Custom Functions
+
+## Function Definitions
+```{r}
+# Function 1: Square plus two
+f1 <- function(x) {
+  result <- x^2 + 2
+  return(result)
+}
+
+# Function 2: Sum of squares minus four
+f2 <- function(x, y) {
+  result <- x^2 + y^2 - 4
+  return(result)
+}
+
+# Function 3: Linear combination
+f <- function(x, y) {
+  result <- x + (2 * y) + 3
+  return(result)
+}
+```
+
+## Testing Functions
+```{r}
+# Test the linear combination function
+result <- f(2, 3)
+print(paste("f(2,3) =", result))
+```
+
+# Built-in Mathematical Functions
+
+## Basic Math Operations
+```{r}
+# Square root
+a <- 4
+sqrt_result <- sqrt(4)
+print(sqrt_result)
+
+# Rounding numbers
+b <- c(1, 243, 5.754, 2.987)
+rounded_b <- round(b)
+print(rounded_b)
+```
+
+## Matrix Operations
+```{r}
+# Create random matrix
+c <- matrix(runif(12), nrow = 3)
+print(c)
+```
+
+```{r}
+# Natural logarithm of matrix elements
+log_c <- log(c)
+print(log_c)
+```
+
+```{r}
+# Mean of all matrix elements
+mean_c <- mean(c)
+print(mean_c)
+```
+
+# Advanced Function Examples
+
+## Data Cleaning Function
+```{r}
+# Function to replace -99 with NA
+fix_missing <- function(x) {
+  x[x == -99] <- NA
+  x
+}
+
+# Function for plotting
+function1 <- function(x) {
+  x^2
+}
+
+# Plot the function from -4 to 4
+curve(function1, -4, 4, 
+      main = "Quadratic Function",
+      xlab = "x",
+      ylab = "f(x) = x²",
+      col = "blue",
+      lwd = 2)
+```
+
+# Working with Titanic Dataset
+
+## Exploring Dataset Structure
+```{r}
+# Display structure of Titanic dataset
+str(Titanic)
+```
+
+```{r}
+# View Titanic data
+print(Titanic)
+```
+
+## Apply Functions on Multi-dimensional Arrays
+
+### Aggregating by Class and Sex
+```{r}
+# Sum by Class and Sex
+class_sex_totals <- apply(Titanic, c(1, 2), sum)
+print(class_sex_totals)
+```
+
+```{r}
+# Set display options
+options(digits = 2)
+
+# Display only Crew and 3rd Class
+crew_third <- apply(Titanic, c(1, 2), sum)[3:4, ]
+print(crew_third)
+```
+
+### Aggregating by Class and Survived
+```{r}
+# Sum by Class and Survived
+class_survived <- apply(Titanic, c(1, 4), sum)[3:4, ]
+print(class_survived)
+```
+
+### Three-way Aggregation
+```{r}
+# Sum by Class, Sex, and Survived
+three_way <- apply(Titanic, c(1, 2, 4), sum)
+print(three_way)
+```
+
+```{r}
+# Subset for Crew and 3rd Class
+subset_three_way <- apply(Titanic, c(1, 2, 4), sum)[3:4, , ]
+print(subset_three_way)
+```
+
+## Flat Tables for Better Display
+
+### Creating Flat Tables
+```{r}
+# Create flat table with different dimension order
+flat_table <- ftable(apply(Titanic, c(1, 4, 2), sum)[3:4, , ])
+print(flat_table)
+```
+
+```{r}
+# First two rows (No survival)
+first_rows <- ftable(apply(Titanic, c(1, 4, 2), sum)[3:4, , ])[1:2, ]
+print(first_rows)
+```
+
+```{r}
+# Rows 3-4 (Yes survival)
+last_rows <- ftable(apply(Titanic, c(1, 4, 2), sum)[3:4, , ])[3:4, ]
+print(last_rows)
+```
+
+## Proportion Tables
+
+### Survival Proportions by Sex (No Survival)
+```{r}
+# Set digits display
+options(digits = 2)
+
+# Proportions for those who did not survive
+prop_no <- prop.table(ftable(apply(Titanic, c(1, 4, 2), sum)[3:4, , ])[1:2, ], 
+                      margin = 2)
+print(prop_no)
+```
+
+### Survival Proportions by Sex (Survived)
+```{r}
+# Proportions for those who survived
+prop_yes <- prop.table(ftable(apply(Titanic, c(1, 4, 2), sum)[3:4, , ])[3:4, ], 
+                       margin = 2)
+print(prop_yes)
+```
+
+## Formatted Results with Dimension Names
+
+### No Survival Matrix
+```{r}
+# Create aggregation
+tab <- apply(Titanic, c(1, 4, 2), sum)   
+tab_sub <- tab[3:4, , ]                   
+ftab <- ftable(tab_sub)[1:2, ]           
+prop_tab <- prop.table(ftab, margin = 2) 
+
+# Create formatted result matrix
+result_no <- matrix(prop_tab, nrow = 2,
+                    dimnames = list(dimnames(Titanic)$Survived,
+                                    dimnames(Titanic)$Sex))
+
+print("Proportions - Did Not Survive:")
+print(result_no)
+```
+
+### Survived Matrix
+```{r}
+# Create aggregation
+tab <- apply(Titanic, c(1, 4, 2), sum)
+tab_sub <- tab[3:4, , ]
+ftab <- ftable(tab_sub)[3:4, ]
+
+# Calculate proportions
+prop_tab <- prop.table(ftab, margin = 2)
+
+# Create formatted result matrix
+result_yes <- matrix(prop_tab, nrow = 2,
+                     dimnames = list(dimnames(Titanic)$Survived,
+                                     dimnames(Titanic)$Sex))
+
+print("Proportions - Survived:")
+print(result_yes)
+```
+
+# Student Grade Management System
+
+## Creating Student Roster
+```{r}
+# Student information
+Student <- c("John Ncuti", "Angela Bakame", "Bruce Wizeye", "Alexis Aganze", 
+             "Claude Rukundo", "Joel Kagabo", "Mary Ineza")
+Math <- c(600, 412, 358, 495, 512, 410, 522)
+Science <- c(95, 99, 80, 82, 75, 89, 77)
+English <- c(25, 22, 18, 20, 29, 30, 27)
+
+# Create data frame
+roster <- data.frame(Student, Math, Science, English, stringsAsFactors = FALSE)
+
+# Display structure
+str(roster)
+print(roster)
+```
+
+## Standardizing Scores
+```{r}
+# Standardize scores (z-scores)
+z <- scale(roster[, 2:4])
+print("Standardized Scores:")
+print(z)
+```
+
+## Calculate Overall Score
+```{r}
+# Calculate mean of standardized scores
+score <- apply(z, 1, mean)
+
+# Add score to roster
+roster <- cbind(roster, score)
+print(roster)
+```
+
+## Assign Grades Based on Quantiles
+```{r}
+# Calculate quantiles for grade assignment
+y <- quantile(score, c(0.8, 0.6, 0.4, 0.2))
+print("Grade Cutoffs:")
+print(y)
+```
+
+```{r}
+# Assign letter grades based on quantiles
+roster$grade[score >= y[1]] <- "A"
+roster$grade[score < y[1] & score >= y[2]] <- "B"
+roster$grade[score < y[2] & score >= y[3]] <- "C"
+roster$grade[score < y[3] & score >= y[4]] <- "D"
+roster$grade[score < y[4]] <- "F"
+
+print("Roster with Grades:")
+print(roster)
+```
+
+## Processing Names
+```{r}
+# Split names into first and last names
+name <- strsplit((roster$Student), " ")
+lastname <- sapply(name, "[", 2)
+firstname <- sapply(name, "[", 1)
+
+# Reorganize roster with separate name columns
+roster <- cbind(firstname, lastname, roster[, -1])
+
+# Sort by last name, then first name
+roster <- roster[order(lastname, firstname), ]
+
+print("Final Sorted Roster:")
+print(roster)
+```
+
+# Data Manipulation with mtcars
+
+## Transposing Data
+```{r}
+# Select subset of mtcars
+cars <- mtcars[1:5, 1:4]
+print("Original Data:")
+print(cars)
+```
+
+```{r}
+# Transpose the data
+transposed_cars <- t(cars)
+print("Transposed Data:")
+print(transposed_cars)
+```
+
+## Aggregate Function
+```{r}
+# Set display options
+options(digits = 3)
+
+# Attach mtcars for easier column access
+attach(mtcars)
+
+# Aggregate data by cylinder and gear
+aggdata <- aggregate(mtcars, by = list(cyl, gear), FUN = mean, na.rm = TRUE)
+
+# Detach mtcars
+detach(mtcars)
+
+print("Aggregated Data by Cylinders and Gears:")
+print(head(aggdata))
+```
+
+## Creating Panel Data Structure
+```{r}
+# Create panel data example
+id <- c(1, 1, 2, 2)
+time <- c(1, 2, 1, 2)
+x1 <- c(5, 3, 6, 2)
+x2 <- c(6, 5, 1, 4)
+
+# Combine into data frame
+mydata <- data.frame(id, time, x1, x2)
+
+print("Panel Data Structure:")
+print(mydata)
+```

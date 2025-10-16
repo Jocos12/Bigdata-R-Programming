@@ -1,0 +1,617 @@
+---
+title: "Linear Regression and Statistical Modeling - Class 4"
+author: "Joseph_Courbon"
+date: "2025-10-16"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+# Simple Linear Regression
+
+## Linear Model with Women Dataset
+
+### Fitting the Model
+```{r}
+# Load women dataset
+data("women")
+
+# Fit linear regression model: weight predicted by height
+fit <- lm(weight ~ height, data = women)
+
+# Display model summary
+summary(fit)
+```
+
+### Examining Model Components
+
+#### Actual Weight Values
+```{r}
+# Display actual weight values
+print("Actual Weight Values:")
+print(women$weight)
+```
+
+#### Fitted (Predicted) Values
+```{r}
+# Display fitted values from the model
+print("Fitted Values:")
+print(fitted(fit))
+```
+
+#### Residuals
+```{r}
+# Display residuals (difference between actual and predicted)
+print("Residuals:")
+print(residuals(fit))
+```
+
+### Visualizing the Linear Fit
+```{r}
+# Create scatter plot with regression line
+plot(women$height, women$weight,
+     xlab = "Height (in inches)",
+     ylab = "Weight (in pounds)",
+     main = "Linear Regression: Weight vs Height",
+     pch = 19,
+     col = "blue")
+
+# Add regression line
+abline(fit, col = "red", lwd = 2)
+```
+
+## Polynomial Regression
+
+### Quadratic Model
+```{r}
+# Fit quadratic regression model
+fit2 <- lm(weight ~ height + I(height^2), data = women)
+
+# Display model summary
+summary(fit2)
+```
+
+### Visualizing the Quadratic Fit
+```{r}
+# Create scatter plot with quadratic curve
+plot(women$height, women$weight,
+     xlab = "Height (in inches)",
+     ylab = "Weight (in pounds)",
+     main = "Quadratic Regression: Weight vs Height",
+     pch = 19,
+     col = "blue")
+
+# Add fitted curve
+lines(women$height, fitted(fit2), col = "red", lwd = 2)
+```
+
+# Regression Diagnostics
+
+## Diagnostic Plots for Linear Model
+```{r}
+# Fit linear model
+fit <- lm(weight ~ height, data = women)
+
+# Create 2x2 layout for diagnostic plots
+par(mfrow = c(2, 2))
+
+# Generate diagnostic plots
+plot(fit)
+
+# Reset plot layout
+par(mfrow = c(1, 1))
+```
+
+## Diagnostic Plots for Quadratic Model
+```{r}
+# Fit quadratic model
+fit2 <- lm(weight ~ height + I(height^2), data = women)
+
+# Create 2x2 layout for diagnostic plots
+par(mfrow = c(2, 2))
+
+# Generate diagnostic plots
+plot(fit2)
+
+# Reset plot layout
+par(mfrow = c(1, 1))
+```
+
+## Handling Outliers
+
+### Model After Removing Observations
+```{r}
+# Fit model excluding observations 13 and 15
+newfit <- lm(weight ~ height + I(height^2), data = women[-c(13, 15), ])
+
+# Create diagnostic plots
+par(mfrow = c(2, 2))
+plot(newfit)
+
+# Reset plot layout
+par(mfrow = c(1, 1))
+```
+
+# Regression with mtcars Dataset
+
+## MPG vs Weight Analysis
+
+### Scatter Plot with Regression Line
+```{r}
+# Create scatter plot
+plot(mpg ~ wt, data = mtcars,
+     main = "Fuel Efficiency vs Weight",
+     xlab = "Weight (1000 lbs)",
+     ylab = "Miles per Gallon",
+     pch = 19,
+     col = "darkgreen")
+
+# Fit linear model
+model <- lm(mpg ~ wt, data = mtcars)
+
+# Add regression line
+abline(model, col = "red", lwd = 2)
+```
+
+### Model Summary
+```{r}
+# Display detailed model summary
+summary(model)
+```
+
+### Making Predictions
+```{r}
+# Predict MPG for a car weighing 6000 lbs
+prediction <- predict(model, newdata = data.frame(wt = 6))
+print(paste("Predicted MPG for weight = 6:", round(prediction, 2)))
+```
+
+# Random Number Generation
+
+## Normal Distribution
+
+### Standard Normal Distribution
+```{r}
+# Generate 10 random numbers from standard normal distribution
+x <- rnorm(10)
+print("Random values from N(0,1):")
+print(x)
+
+# Calculate cumulative probability
+prob <- pnorm(2)
+print(paste("P(X <= 2) for standard normal:", round(prob, 4)))
+```
+
+### Normal Distribution with Custom Parameters
+```{r}
+# Generate 10 random numbers from N(20, 2^2)
+x <- rnorm(10, mean = 20, sd = 2)
+print("Random values from N(20, 4):")
+print(x)
+```
+
+## Setting Random Seed for Reproducibility
+
+### Using set.seed()
+```{r}
+# Set seed for reproducible results
+set.seed(1)
+random_values1 <- rnorm(5)
+print("First set with seed = 1:")
+print(random_values1)
+
+# Reset seed to get same values
+set.seed(1)
+random_values2 <- rnorm(5)
+print("Second set with seed = 1:")
+print(random_values2)
+
+# Verify they are identical
+print(paste("Values identical:", identical(random_values1, random_values2)))
+```
+
+### Different Seed Values
+```{r}
+# Set different seed
+set.seed(20)
+random_values3 <- rnorm(5)
+print("Values with seed = 20:")
+print(random_values3)
+```
+
+## Simulating Linear Relationships
+
+### Creating Synthetic Data
+```{r}
+# Set seed for reproducibility
+set.seed(20)
+
+# Generate predictor variable
+x <- rnorm(100)
+
+# Generate error term
+e <- rnorm(100, mean = 0, sd = 2)
+
+# Create response variable with linear relationship
+y <- 0.5 - 2 * x + e
+
+# Plot the relationship
+plot(x, y,
+     main = "Simulated Linear Relationship",
+     xlab = "X",
+     ylab = "Y",
+     pch = 19,
+     col = "purple")
+
+# Add true regression line
+abline(a = 0.5, b = -2, col = "red", lwd = 2)
+```
+
+# Random Sampling
+
+## Sampling Without Replacement
+
+### Basic Sampling
+```{r}
+# Set seed for reproducibility
+set.seed(1)
+
+# Sample 4 numbers from 1 to 10
+sample1 <- sample(1:10, 4)
+print("First sample:")
+print(sample1)
+
+# Different sample (no seed reset)
+sample2 <- sample(1:10, 4)
+print("Second sample:")
+print(sample2)
+```
+
+### Sampling Letters
+```{r}
+# Sample 5 letters from the alphabet
+letter_sample <- sample(letters, 5)
+print("Random letters:")
+print(letter_sample)
+```
+
+### Complete Permutation
+```{r}
+# Permute all numbers 1 to 10
+perm1 <- sample(1:10)
+print("First permutation:")
+print(perm1)
+
+# Different permutation
+perm2 <- sample(1:10)
+print("Second permutation:")
+print(perm2)
+```
+
+## Sampling With Replacement
+```{r}
+# Sample with replacement (can get duplicates)
+sample_replace <- sample(1:10, replace = TRUE)
+print("Sample with replacement:")
+print(sample_replace)
+```
+
+# Income Inequality Analysis
+
+## Creating the Dataset
+```{r}
+# Define country names
+country <- c("Australia", "Austria", "Belgium", "Canada",
+             "Denmark", "Finland", "France", "Germany",
+             "Greece", "Ireland", "Italy", "Japan", "Netherland",
+             "New Zealand", "Norway", "Portugal", "Spain", "Sweden",
+             "Switzerland", "UK", "USA")
+
+# Income inequality measure
+Income.inequality <- c(7.0, 4.8, 4.6, 5.6, 4.3, 3.7, 5.6, 5.2, 
+                       6.2, 6.0, 6.7, 3.4, 5.3, 6.8, 3.9, 8.0, 
+                       5.5, 4.0, 5.7, 7.2, 8.6)
+
+# Health and social problems index
+Index.HS <- c(0.07, 0.01, -0.23, -0.07, -0.19, -0.43, 0.05, -0.06, 
+              0.38, 0.25, -0.12, -1.26, -0.51, 0.29, -0.63, 1.18, 
+              -0.30, -0.83, -0.46, 0.79, 2.02)
+
+# GDP from World Bank
+GDP_WB <- c(45926, 47682, 43435, 45066, 45537, 30676, 39328, 46401, 
+            26851, 49393, 35463, 36319, 48253, 37679, 65615, 28760, 
+            33629, 45297, 59540, 40233, 54630)
+
+# Create data frame
+data.21 <- data.frame(country, Income.inequality, Index.HS, GDP_WB)
+
+# Display first few rows
+print("Dataset Preview:")
+print(head(data.21))
+```
+
+## Basic Scatter Plot
+```{r}
+# Create scatter plot
+plot(data.21[c("Income.inequality", "Index.HS")],
+     main = "Income Inequality vs Health & Social Index",
+     xlab = "Income Inequality",
+     ylab = "HS Index",
+     pch = 19, 
+     col = "blue")
+```
+
+## Data Subsetting
+
+### Creating Subset Data Frame
+```{r}
+# Extract two columns as data frame
+Index_inequality.df <- data.21[c("Income.inequality", "Index.HS")]
+str(Index_inequality.df)
+```
+
+### Different Subsetting Methods
+```{r}
+# Extract country as vector
+country_vector <- data.21[, "country"]
+print("Country as vector:")
+str(country_vector)
+
+# Extract country as data frame
+country_df <- data.21["country"]
+print("Country as data frame:")
+str(country_df)
+```
+
+# Advanced Scatter Plots with Labels
+
+## Adding Text Labels
+
+### Default Position
+```{r}
+# Plot with country labels (default position)
+plot(Index_inequality.df, pch = 20,
+     main = "Income Inequality vs HS Index (Default Labels)")
+text(Index_inequality.df, labels = country)
+```
+
+### Position 1 (Below)
+```{r}
+# Labels below points
+plot(Index_inequality.df, pch = 20,
+     main = "Labels Below Points (pos=1)")
+text(Index_inequality.df, labels = country, pos = 1)
+```
+
+### Position 2 (Left)
+```{r}
+# Labels to the left of points
+plot(Index_inequality.df, pch = 20,
+     main = "Labels Left of Points (pos=2)")
+text(Index_inequality.df, labels = country, pos = 2)
+```
+
+### Position 3 (Above)
+```{r}
+# Labels above points
+plot(Index_inequality.df, pch = 20,
+     main = "Labels Above Points (pos=3)")
+text(Index_inequality.df, labels = country, pos = 3)
+```
+
+### Position 4 (Right)
+```{r}
+# Labels to the right of points
+plot(Index_inequality.df, pch = 20,
+     main = "Labels Right of Points (pos=4)")
+text(Index_inequality.df, labels = country, pos = 4)
+```
+
+### Adjusted Text Size
+```{r}
+# Labels with smaller text size
+plot(Index_inequality.df, pch = 20,
+     main = "Smaller Labels (cex=0.8)")
+text(Index_inequality.df, labels = country, pos = 4, cex = 0.8)
+```
+
+## Conditional Label Positioning
+
+### Identifying Specific Countries
+```{r}
+# Find indices of specific countries
+text.left <- which(country %in% c("Austria", "Denmark", "Germany", "Netherland"))
+print("Indices for left-positioned labels:")
+print(text.left)
+```
+
+```{r}
+# Get remaining indices
+text.right <- setdiff(1:nrow(data.21), text.left)
+print("Indices for right-positioned labels:")
+print(text.right)
+```
+
+### Applying Conditional Positioning
+```{r}
+# Create position vector based on conditions
+pos.text <- ifelse(1:nrow(data.21) %in% text.left, 2, 4)
+
+# Create enhanced plot
+plot(Index_inequality.df, 
+     pch = 20, 
+     col = "red",
+     xlim = c(3, 9), 
+     ylim = c(-1.5, 2.5),
+     main = "Conditional Label Positioning")
+text(Index_inequality.df, labels = country, pos = pos.text, cex = 0.8)
+```
+
+### Three-Position System
+```{r}
+# Identify Germany for top position
+text.up <- which(country %in% "Germany")
+print("Index for top-positioned label:")
+print(text.up)
+
+# Update left position list
+text.left <- setdiff(1:nrow(data.21), c(text.right, text.up))
+print("Updated left position indices:")
+print(text.left)
+```
+
+```{r}
+# Define three position groups
+text.up <- c(1, 3, 5)    
+text.left <- c(2, 4, 6)  
+
+# Create three-way conditional positioning
+pos.text <- ifelse(1:nrow(data.21) %in% text.up, 3, 
+                   ifelse(1:nrow(data.21) %in% text.left, 2, 4))
+
+# Create plot
+plot(data.21$Income.inequality, data.21$Index.HS,
+     pch = 20, 
+     col = "red",
+     xlim = c(3, 9), 
+     ylim = c(-1.5, 2.5),
+     xlab = "", 
+     ylab = "", 
+     main = "")
+
+# Add labels
+text(x = data.21$Income.inequality, 
+     y = data.21$Index.HS, 
+     labels = data.21$country, 
+     pos = pos.text, 
+     cex = 0.8)
+
+# Add titles
+title(main = "Income Inequality vs Index of Health and Social Problems",
+      xlab = "Income Inequality (5th Ratio)",
+      ylab = "Index of Health and Social Problems")
+```
+
+## Publication-Quality Plot
+
+### Complete Annotated Plot
+```{r}
+# Create base plot without automatic annotations
+plot(Index_inequality.df, 
+     pch = 20, 
+     col = "red",
+     xlim = c(3, 9), 
+     ylim = c(-1.5, 2.5),
+     ann = FALSE)
+
+# Add country labels
+text(Index_inequality.df, labels = country, pos = pos.text, cex = 0.8)
+
+# Define titles
+main.title <- "Income Inequality vs Index of Health and Social Problems"
+x.lab <- "Income Inequality (5th Ratio)"
+y.lab <- "Index of Health and Social Problems"
+
+# Add titles
+title(main = main.title, xlab = x.lab, ylab = y.lab)
+
+# Add side labels
+mtext(c("Better", "Worse"), side = 2, at = c(-1.8, 2.8), las = 1)
+```
+
+### Adding Correlation Coefficient
+```{r}
+# Create plot
+plot(Index_inequality.df, 
+     pch = 20, 
+     col = "red",
+     xlim = c(3, 9), 
+     ylim = c(-1.5, 2.5),
+     ann = FALSE)
+
+text(Index_inequality.df, labels = country, pos = pos.text, cex = 0.8)
+
+# Add titles
+title(main = main.title, xlab = x.lab, ylab = y.lab)
+mtext(c("Better", "Worse"), side = 2, at = c(-1.8, 2.8), las = 1)
+
+# Calculate and display correlation
+r_value <- round(cor(Index_inequality.df[[1]], Index_inequality.df[[2]]), 2)
+text(x = 5, y = 1.5, labels = paste("r =", r_value), cex = 1.2)
+```
+
+### Final Plot with Regression Line
+```{r}
+# Create complete plot
+plot(Index_inequality.df, 
+     pch = 20, 
+     col = "red",
+     xlim = c(3, 9), 
+     ylim = c(-1.5, 2.5),
+     ann = FALSE)
+
+text(Index_inequality.df, labels = country, pos = pos.text, cex = 0.8)
+
+# Add all annotations
+title(main = main.title, xlab = x.lab, ylab = y.lab)
+mtext(c("Better", "Worse"), side = 2, at = c(-1.8, 2.8), las = 1)
+
+# Add correlation
+r_value <- round(cor(Index_inequality.df[[1]], Index_inequality.df[[2]]), 2)
+text(x = 5, y = 1.5, labels = paste("r =", r_value), cex = 1.2)
+
+# Fit regression and add line
+lm.ineq <- lm(Index.HS ~ Income.inequality, data = Index_inequality.df)
+abline(lm.ineq, col = "blue", lwd = 2)
+```
+
+# Complex Data Simulation
+
+## Non-linear Pathway Model
+```{r}
+# Clear workspace
+rm(list = ls(all = TRUE))
+
+# Set parameters
+n <- 30   # number of observations
+M <- 1    # number of pathways
+p <- 5    # number of covariates
+
+# Generate covariate matrix
+z <- matrix(runif(n * p, 0, 1), nrow = n, ncol = p)
+
+# Generate predictor variable
+x <- 3 * cos(z[, 1]) + 2 * rnorm(n)
+x <- as.matrix(x)
+
+# True coefficient
+beta.true <- rep(1, ncol(x))
+
+# Define pathway-response function
+hfun1 <- function(zvec) {
+  result <- 10 * cos(zvec[1]) - 
+            15 * (zvec[2])^2 + 
+            10 * exp(-zvec[3]) * zvec[4] - 
+            8 * sin(zvec[5]) * cos(zvec[3]) + 
+            20 * (zvec[1] * zvec[5])
+  return(result)
+}
+
+# Apply pathway function
+h1 <- apply(z, 1, hfun1)
+
+# Generate error term
+eps <- rnorm(n)
+
+# Create response variable
+y <- x * beta.true + h1 + eps
+
+# Display summary
+print("Simulated Data Summary:")
+print(paste("Number of observations:", n))
+print(paste("Mean of y:", round(mean(y), 2)))
+print(paste("SD of y:", round(sd(y), 2)))
+print(paste("Correlation (x, y):", round(cor(x, y), 3)))
+```
